@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RestaurantListPage extends StatelessWidget {
   const RestaurantListPage({super.key});
@@ -21,8 +22,11 @@ class RestaurantListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text("Liste des bars/restaurants")),
+      appBar: AppBar(
+          title: Text(AppLocalizations.of(context)!.restaurant_list_title)),
       body: ListView.builder(
         itemCount: restaurants.length,
         itemBuilder: (context, index) {

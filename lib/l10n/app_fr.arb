@@ -1,9 +1,9 @@
 {
-  "title": "Désordre page",
-  "name": "Désordre",
-  "address": "18 rue Georges Charpak\\n35000 Rennes",
+  "app_title": "TP Flutter",
+  "restaurant_list_title": "Liste des bars/restaurants",
   "call": "Appeler",
   "route": "Itinéraire",
   "share": "Partager",
-  "description": "Dans le quartier de la plaine de Baud, direction Désordre pour profiter du bar du restaurant. Ce lieu de vie offre diverses facettes selon l’heure ou le jour où l’on vient. Stand-up, karaoké, soirées drag, concerts : les événements ne manquent pas. Au déjeuner, on trinque et on déguste une cuisine italo-bretonne : burrata des Pouilles et pesto de feuilles de moutarde, polpette de veau entre autres."
+  "restaurant_details": "Dans le quartier de la plaine de Baud, direction Désordre...",
+  "back": "Retour"
 }
