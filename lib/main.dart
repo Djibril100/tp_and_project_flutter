@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'bloc/auth_bloc.dart';
+import 'connexion/login_page.dart';
 import 'restaurant_list_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -13,34 +16,39 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: 'TP Flutter',
-      routerConfig: _router, // Configuration de GoRouter
-      supportedLocales: const [
-        Locale('en', 'US'), // Anglais
-        Locale('fr', 'FR'), // Français
-      ],
-      localizationsDelegates: const [
-        AppLocalizations.delegate, // Ajout du delegate personnalisé
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+    return BlocProvider(
+      create: (context) => AuthBloc(),
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        title: 'TP Flutter',
+        routerConfig: _router, // Configuration de GoRouter
+        supportedLocales: const [
+          Locale('en', 'US'), // Anglais
+          Locale('fr', 'FR'), // Français
+        ],
+        localizationsDelegates: const [
+          AppLocalizations.delegate, // Ajout du delegate personnalisé
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+      ),
     );
   }
 }
 
 // Instance de GoRouter pour gérer les routes
 final GoRouter _router = GoRouter(
+  initialLocation: '/login', // Page de connexion par défaut
   routes: [
-    // Route pour afficher la liste des restaurants
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const LoginPage(),
+    ),
     GoRoute(
       path: '/',
       builder: (context, state) => const RestaurantListPage(),
     ),
-
-    // Route pour afficher les détails d'un restaurant
     GoRoute(
       path: '/details',
       builder: (context, state) {
