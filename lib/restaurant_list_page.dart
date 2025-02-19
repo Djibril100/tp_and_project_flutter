@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+// Page affichant une liste de restaurants sous forme de `ListView`
 class RestaurantListPage extends StatelessWidget {
   const RestaurantListPage({super.key});
 
+  // Liste statique des restaurants avec leurs adresses
   final List<Map<String, String>> restaurants = const [
     {
       'name': 'Désordre',
@@ -33,10 +35,11 @@ class RestaurantListPage extends StatelessWidget {
           final restaurant = restaurants[index];
 
           return ListTile(
-            leading: const Icon(Icons.restaurant),
-            title: Text(restaurant['name']!),
-            subtitle: Text(restaurant['address']!),
+            leading: const Icon(Icons.restaurant), // Icône de restaurant
+            title: Text(restaurant['name']!), // Nom du restaurant
+            subtitle: Text(restaurant['address']!), // Adresse
             onTap: () {
+              // Navigation vers la page de détails en passant les paramètres
               context.go(
                   '/details?name=${restaurant['name']}&address=${restaurant['address']}');
             },

@@ -5,9 +5,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MyApp());// Démarrage de l'application
 }
 
+/// Classe principale qui initialise l'application avec `MaterialApp.router`
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -16,13 +17,13 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'TP Flutter',
-      routerConfig: _router, // Configuration de GoRouter
+      routerConfig: _router, // Configuration des routes avec GoRouter
       supportedLocales: const [
         Locale('en', 'US'), // Anglais
         Locale('fr', 'FR'), // Français
       ],
       localizationsDelegates: const [
-        AppLocalizations.delegate, // Ajout du delegate personnalisé
+        AppLocalizations.delegate, // Gestion des traductions
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
@@ -34,13 +35,13 @@ class MyApp extends StatelessWidget {
 // Instance de GoRouter pour gérer les routes
 final GoRouter _router = GoRouter(
   routes: [
-    // Route pour afficher la liste des restaurants
+    // Route principale affichant la liste des restaurants
     GoRoute(
       path: '/',
       builder: (context, state) => const RestaurantListPage(),
     ),
 
-    // Route pour afficher les détails d'un restaurant
+    // RRoute affichant les détails d’un restaurant avec transmission de paramètres
     GoRoute(
       path: '/details',
       builder: (context, state) {
@@ -54,6 +55,10 @@ final GoRouter _router = GoRouter(
   ],
 );
 
+
+// Classe gérant l'affichage des détails d'un restaurant.
+// Cette classe affiche le nom, l'adresse, une image, un système de "like",
+// ainsi que des boutons d'action (Appeler, Itinéraire, Partager).
 class RestaurantDetailsPage extends StatefulWidget {
   final String name;
   final String address;
@@ -66,9 +71,13 @@ class RestaurantDetailsPage extends StatefulWidget {
 }
 
 class _RestaurantDetailsPageState extends State<RestaurantDetailsPage> {
-  int likes = 156;
-  bool isLiked = false;
+  int likes = 156; // Nombre de likes initial
+  bool isLiked = false; // État du bouton "like"
 
+
+  // Fonction permettant de basculer l'état du "like".
+  // Lorsque l'utilisateur clique sur l'icône, le nombre de likes augmente
+  // ou diminue en fonction de l'état actuel.
   void toggleLike() {
     setState(() {
       isLiked = !isLiked;
