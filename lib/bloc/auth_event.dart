@@ -16,3 +16,10 @@ class LoginButtonPressed extends AuthEvent {
   @override
   List<Object> get props => [username, password];
 }
+
+class LogoutButtonPressed extends AuthEvent {
+  const LogoutButtonPressed();
+
+  @override
+  List<Object> get props => [];
+} // Ajout du bouton de déconnexion

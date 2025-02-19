@@ -17,5 +17,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(LoginFailure("Nom d'utilisateur ou mot de passe incorrect."));
       }
     });
+
+    on<LogoutButtonPressed>((event, emit) {
+      emit(LoginInitial());
+    });
   }
 }
