@@ -28,14 +28,14 @@ class _LoginPageState extends State<LoginPage> {
           password: _passwordController.text.trim(),
         );
         setState(() {
-          successMessage = "Connexion réussie 🎉";
+          successMessage = "Connexion réussie";
           isLoading = false;
         });
         debugPrint("Connexion réussie !");
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("Connexion réussie !")),
         );
-        context.go('/bars/restaurant');
+        context.go('/list');
       } on FirebaseAuthException catch (e) {
         debugPrint("Erreur Firebase Auth: ${e.code} - ${e.message}");
         setState(() {

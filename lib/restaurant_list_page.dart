@@ -36,9 +36,9 @@ class RestaurantListPage extends StatelessWidget {
             icon: const Icon(Icons.logout),
             onPressed: () {
               // Déconnexion
-              context.read<AuthBloc>().add(LogoutButtonPressed());
+              //context.read<AuthBloc>().add(LogoutButtonPressed());
               // Rediriger vers la page de login
-              context.go('/login');
+              context.go('/');
             },
           ),
         ],
