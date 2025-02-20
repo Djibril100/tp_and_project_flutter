@@ -6,8 +6,33 @@ import 'connexion/login_page.dart';
 import 'restaurant_list_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() {
+const FirebaseOptions web = FirebaseOptions(
+  apiKey: 'AIzaSyAsuPezHmEkawY0HU9IqfkBExk8FOJo1_4',
+  appId: '1:160084484635:web:7a525e95753c3702de4ebe',
+  messagingSenderId: '160084484635',
+  projectId: 'projet-flutter-5a969',
+  authDomain: 'projet-flutter-5a969.firebaseapp.com',
+  storageBucket: 'projet-flutter-5a969.firebasestorage.app',
+  measurementId: 'G-V9S09GRRND',
+);
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    // 🔍 Vérifie si Firebase est déjà initialisé
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(options: web);
+      debugPrint("✅ Firebase Web a bien été initialisé !");
+    }
+  } catch (e) {
+    debugPrint("❌ Erreur Firebase: $e");
+  }
+
   runApp(const MyApp());
 }
 
