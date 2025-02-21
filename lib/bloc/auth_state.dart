@@ -4,7 +4,7 @@ abstract class AuthState extends Equatable {
   const AuthState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class LoginInitial extends AuthState {}
@@ -14,10 +14,10 @@ class LoginLoading extends AuthState {}
 class LoginSuccess extends AuthState {}
 
 class LoginFailure extends AuthState {
-  final String errorMessage;
+  final String error;
 
-  const LoginFailure(this.errorMessage);
+  const LoginFailure({required this.error});
 
   @override
-  List<Object> get props => [errorMessage];
+  List<Object?> get props => [error];
 }

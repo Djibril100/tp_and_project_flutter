@@ -4,7 +4,7 @@ abstract class AuthEvent extends Equatable {
   const AuthEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class LoginButtonPressed extends AuthEvent {
@@ -14,12 +14,12 @@ class LoginButtonPressed extends AuthEvent {
   const LoginButtonPressed({required this.username, required this.password});
 
   @override
-  List<Object> get props => [username, password];
+  List<Object?> get props => [username, password];
 }
 
 class LogoutButtonPressed extends AuthEvent {
   const LogoutButtonPressed();
 
   @override
-  List<Object> get props => [];
-} // Ajout du bouton de déconnexion
+  List<Object?> get props => [];
+}
