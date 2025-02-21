@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -18,7 +20,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           password: event.password,
         );
         emit(LoginSuccess());
-      } on FirebaseAuthException catch (e) {x
+      } on FirebaseAuthException catch (e) {
         emit(LoginFailure(error: _mapFirebaseError(e)));
       }
     });
