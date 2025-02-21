@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:opendatamusic/core/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
 
 /// Classe abstraite pour définir les états possibles du BLoC
 abstract class ArtistState extends Equatable {

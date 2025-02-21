@@ -1,4 +1,4 @@
-import 'package:opendatamusic/core/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
 
 class ArtistModel extends Artist {
   const ArtistModel(

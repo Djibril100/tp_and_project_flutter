@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:opendatamusic/core/data/Models/artist_model.dart';
+import 'package:opendatamusic/data/Models/artist_model.dart';
 import 'package:http/http.dart' as http;
 
 abstract class ArtistRemoteDataSource {

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:opendatamusic/core/data/datasources/artist_remote_datasource.dart';
-import 'package:opendatamusic/core/data/repositories/artist_repository_impl.dart';
-import 'package:opendatamusic/core/domain/entities/artist.dart';
-import 'package:opendatamusic/core/domain/usecases/get_artists_usecase.dart';
-import 'package:opendatamusic/core/presentation/blocs/artist_bloc.dart';
-import 'package:opendatamusic/core/presentation/blocs/artist_event.dart';
-import 'package:opendatamusic/core/presentation/pages/artist_list_page.dart';
-import 'package:opendatamusic/core/presentation/pages/artists_map_page.dart';
+import 'package:opendatamusic/data/datasources/artist_remote_datasource.dart';
+import 'package:opendatamusic/data/repositories/artist_repository_impl.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/usecases/get_artists_usecase.dart';
+import 'package:opendatamusic/presentation/blocs/artist_bloc.dart';
+import 'package:opendatamusic/presentation/blocs/artist_event.dart';
+import 'package:opendatamusic/presentation/pages/artist_list_page.dart';
+import 'package:opendatamusic/presentation/pages/artists_map_page.dart';
 
 void main() {
   final artistRepository = ArtistRepositoryImpl(

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:opendatamusic/core/domain/entities/artist.dart';
-import 'package:opendatamusic/core/domain/usecases/get_artists_usecase.dart';
-import 'package:opendatamusic/core/presentation/blocs/artist_event.dart';
-import 'package:opendatamusic/core/presentation/blocs/artist_state.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/usecases/get_artists_usecase.dart';
+import 'package:opendatamusic/presentation/blocs/artist_event.dart';
+import 'package:opendatamusic/presentation/blocs/artist_state.dart';
 
 /*abstract class ArtistState {}
 

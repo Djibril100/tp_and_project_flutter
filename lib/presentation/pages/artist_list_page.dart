@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:opendatamusic/core/presentation/blocs/artist_bloc.dart';
-import 'package:opendatamusic/core/presentation/blocs/artist_state.dart';
-import 'package:opendatamusic/core/presentation/widgets/artist_card.dart';
+import 'package:opendatamusic/presentation/blocs/artist_bloc.dart';
+import 'package:opendatamusic/presentation/blocs/artist_state.dart';
+import 'package:opendatamusic/presentation/widgets/artist_card.dart';
 
 class ArtistListPage extends StatelessWidget {
   const ArtistListPage({super.key});

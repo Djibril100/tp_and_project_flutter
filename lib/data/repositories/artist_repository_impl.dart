@@ -1,6 +1,6 @@
-import 'package:opendatamusic/core/data/datasources/artist_remote_datasource.dart';
-import 'package:opendatamusic/core/domain/entities/artist.dart';
-import 'package:opendatamusic/core/domain/repositories/artist_repository.dart';
+import 'package:opendatamusic/data/datasources/artist_remote_datasource.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/repositories/artist_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class ArtistRepositoryImpl implements ArtistRepository {

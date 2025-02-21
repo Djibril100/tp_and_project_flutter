@@ -1,5 +1,5 @@
-import 'package:opendatamusic/core/domain/entities/artist.dart';
-import 'package:opendatamusic/core/domain/repositories/artist_repository.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/repositories/artist_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class GetArtistsUseCase {

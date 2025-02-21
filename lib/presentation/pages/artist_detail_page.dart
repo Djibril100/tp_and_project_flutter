@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:opendatamusic/core/domain/entities/artist.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ArtistDetailPage extends StatelessWidget {

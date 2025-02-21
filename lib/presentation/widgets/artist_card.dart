@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:opendatamusic/core/domain/entities/artist.dart';
-import 'package:opendatamusic/core/presentation/pages/artist_detail_page.dart';
+import 'package:opendatamusic/domain/entities/artist.dart';
+import 'package:opendatamusic/presentation/pages/artist_detail_page.dart';
 
 class ArtistCard extends StatelessWidget {
   final Artist artist;
