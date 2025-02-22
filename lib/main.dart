@@ -14,7 +14,7 @@ void main() async {
   try {
     // Initialisation de Firebase
     await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
+      options: DefaultFirebaseOptions.currentPlatform,    
     );
 
     debugPrint("Firebase a été initialisé avec succès !");
