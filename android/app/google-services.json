@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "46380499662",
+    "project_id": "projet-flutter-musical",
+    "storage_bucket": "projet-flutter-musical.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46380499662:android:d345e0acfd5953ae90c69f",
+        "android_client_info": {
+          "package_name": "com.example.opendatamusic"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDABMAmLDGJDKcacjKNnS_k2obT1GOEk3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46380499662:android:2a99e293cf35c19790c69f",
+        "android_client_info": {
+          "package_name": "com.example.projet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDABMAmLDGJDKcacjKNnS_k2obT1GOEk3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

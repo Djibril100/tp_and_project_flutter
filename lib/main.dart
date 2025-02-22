@@ -1,16 +1,25 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:opendatamusic/data/datasources/artist_remote_datasource.dart';
 import 'package:opendatamusic/data/repositories/artist_repository_impl.dart';
-import 'package:opendatamusic/domain/entities/artist.dart';
 import 'package:opendatamusic/domain/usecases/get_artists_usecase.dart';
 import 'package:opendatamusic/presentation/blocs/artist_bloc.dart';
 import 'package:opendatamusic/presentation/blocs/artist_event.dart';
+import 'package:opendatamusic/presentation/blocs/authentification/auth_bloc.dart';
+import 'package:opendatamusic/presentation/blocs/authentification/auth_event.dart';
+import 'package:opendatamusic/presentation/blocs/authentification/auth_state.dart';
 import 'package:opendatamusic/presentation/pages/artist_list_page.dart';
-import 'package:opendatamusic/presentation/pages/artists_map_page.dart';
+import 'package:opendatamusic/presentation/pages/login_page.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   final artistRepository = ArtistRepositoryImpl(
     remoteDataSource: ArtistRemoteDataSourceImpl(),
   );
@@ -26,25 +35,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          ArtistBloc(getArtistsUseCase)..add(FetchArtistsEvent()),
-      child: MaterialApp.router(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              AuthBloc(auth: FirebaseAuth.instance)..add(AppStarted()),
+        ),
+        BlocProvider(
+          create: (context) => ArtistBloc(getArtistsUseCase)
+            ..add(FetchArtistsEvent()), // ✅ Ajout global
+        ),
+      ],
+      child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'OpenData Transmusicales',
-        theme: ThemeData(primarySwatch: Colors.blue),
-        routerConfig: GoRouter(
-          routes: [
-            GoRoute(
-                path: '/', builder: (context, state) => const ArtistListPage()),
-            GoRoute(
-              path: '/map',
-              builder: (context, state) {
-                final artists = state.extra as List<Artist>;
-                return ArtistsMapPage(artists: artists);
-              },
-            ),
-          ],
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
+        ),
+        home: BlocBuilder<AuthBloc, AuthState>(
+          builder: (context, state) {
+            if (state is LoginSuccess || state is Authenticated) {
+              return const ArtistListPage();
+            } else {
+              return const LoginPage();
+            }
+          },
         ),
       ),
     );
