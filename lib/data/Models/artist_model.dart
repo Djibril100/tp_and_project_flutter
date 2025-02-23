@@ -15,7 +15,7 @@ class ArtistModel extends Artist {
 
   //final List<Performance> performanceHistory;
 
-  // 🔍 Factory pour créer un `ArtistModel` à partir d'un JSON
+  // Factory pour créer un `ArtistModel` à partir d'un JSON
   factory ArtistModel.fromJson(Map<String, dynamic> json) {
     List<Performance> performances = [];
     if (json['1ere_date'] != null && json['1ere_salle'] != null) {
@@ -33,7 +33,7 @@ class ArtistModel extends Artist {
       imageUrl: json['image'] ?? 'https://via.placeholder.com/150',
       latitude: json['geo_shape']?['coordinates'][1] ?? 0.0,
       longitude: json['geo_shape']?['coordinates'][0] ?? 0.0,
-      performanceHistory: performances, // ✅ Ajout de l'historique
+      performanceHistory: performances, //  Ajout de l'historique
       spotifyUrl: json['spotify_url'] ?? '',
       deezerUrl: json['deezer_url'] ?? '',
     );

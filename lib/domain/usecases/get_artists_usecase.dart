@@ -8,9 +8,9 @@ class GetArtistsUseCase {
   GetArtistsUseCase(this.repository);
 
   Future<Either<String, List<Artist>>> call() async {
-    print("🎯 Exécution du UseCase : getArtists");
+    print(" Exécution du UseCase : getArtists");
     final result = await repository.getArtists();
-    print("📊 Résultat reçu : $result");
+    print(" Résultat reçu : $result");
     return result;
   }
 }

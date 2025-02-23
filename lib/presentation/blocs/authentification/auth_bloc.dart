@@ -8,52 +8,47 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   AuthBloc({required FirebaseAuth auth})
       : _auth = auth,
-        super(LoginInitial()) {
-    // ✅ Vérifie si un utilisateur est déjà connecté
-    on<AppStarted>((event, emit) async {
-      final user = _auth.currentUser;
-      if (user != null) {
-        emit(Authenticated(userEmail: user.email ?? ""));
-      } else {
-        emit(LoginInitial());
-      }
-    });
-
-    // ✅ Gestion de la connexion
-    on<LoginButtonPressed>((event, emit) async {
-      emit(LoginLoading());
+        super(AuthInitial()) {
+    
+    // Gestion de l'inscription
+    on<SignUpButtonPressed>((event, emit) async {
+      emit(AuthLoading());
       try {
-        await _auth.signInWithEmailAndPassword(
-          email: event.username,
+        await _auth.createUserWithEmailAndPassword(
+          email: event.email,
           password: event.password,
         );
-        emit(Authenticated(userEmail: event.username));
+        emit(SignUpSuccess());
       } on FirebaseAuthException catch (e) {
-        emit(LoginFailure(error: _mapFirebaseError(e)));
+        emit(SignUpFailure(error: _mapFirebaseError(e)));
       }
     });
 
-    // ✅ Gestion de la déconnexion
-    on<LogoutButtonPressed>((event, emit) async {
-      await _auth.signOut();
-      emit(LoginInitial());
+    // Gestion de la connexion
+    on<LoginButtonPressed>((event, emit) async {
+      emit(AuthLoading());
+      try {
+        await _auth.signInWithEmailAndPassword(
+          email: event.email,
+          password: event.password,
+        );
+        emit(Authenticated());
+      } on FirebaseAuthException catch (e) {
+        emit(AuthFailure(error: _mapFirebaseError(e)));
+      }
     });
   }
 
   String _mapFirebaseError(FirebaseAuthException e) {
     switch (e.code) {
-      case 'user-not-found':
-        return "Aucun utilisateur trouvé avec cet email.";
-      case 'wrong-password':
-        return "Mot de passe incorrect.";
+      case 'email-already-in-use':
+        return "Cet email est déjà utilisé.";
+      case 'weak-password':
+        return "Mot de passe trop faible.";
       case 'invalid-email':
-        return "Format d'email invalide.";
-      case 'too-many-requests':
-        return "Trop de tentatives. Réessaie plus tard.";
-      case 'network-request-failed':
-        return "Vérifie ta connexion Internet.";
+        return "Email invalide.";
       default:
-        return "Erreur inconnue : ${e.message}";
+        return "Erreur : ${e.message}";
     }
   }
 }

@@ -6,7 +6,7 @@ class SpotifyService {
   final String clientSecret = "63368b1d77654cfc9a5773cac739b9dd";
   String? accessToken;
 
-  // 🔹 Récupérer un token d'accès Spotify
+  // Récupérer un token d'accès Spotify
   Future<void> getAccessToken() async {
     final response = await http.post(
       Uri.parse("https://accounts.spotify.com/api/token"),
@@ -28,7 +28,7 @@ class SpotifyService {
     }
   }
 
-  // 🔹 Rechercher un artiste par son nom
+  // Rechercher un artiste par son nom
   Future<Map<String, dynamic>?> searchArtist(String artistName) async {
     if (accessToken == null) {
       await getAccessToken(); // Récupérer le token si pas encore défini
@@ -51,7 +51,7 @@ class SpotifyService {
     }
   }
 
-  // 🔹 Récupérer les albums d'un artiste Spotify
+  // Récupérer les albums d'un artiste Spotify
   Future<List<dynamic>> getArtistAlbums(String artistId) async {
     final response = await http.get(
       Uri.parse("https://api.spotify.com/v1/artists/$artistId/albums"),

@@ -7,27 +7,28 @@ abstract class AuthState extends Equatable {
   List<Object?> get props => [];
 }
 
-class LoginInitial extends AuthState {}
+class AuthInitial extends AuthState {}
 
-class LoginLoading extends AuthState {}
+class AuthLoading extends AuthState {}
 
-class LoginSuccess extends AuthState {}
+class Authenticated extends AuthState {}
 
-class LoginFailure extends AuthState {
+class AuthFailure extends AuthState {
   final String error;
 
-  const LoginFailure({required this.error});
+  const AuthFailure({required this.error});
 
   @override
   List<Object?> get props => [error];
 }
 
-class Authenticated extends AuthState {
-  // ✅ Ajouté pour la gestion de l'utilisateur connecté
-  final String userEmail;
+class SignUpSuccess extends AuthState {}
 
-  const Authenticated({required this.userEmail});
+class SignUpFailure extends AuthState {
+  final String error;
+
+  const SignUpFailure({required this.error});
 
   @override
-  List<Object?> get props => [userEmail];
+  List<Object?> get props => [error];
 }

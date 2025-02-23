@@ -29,7 +29,7 @@ class _ArtistListPageState extends State<ArtistListPage> {
       ),
       body: Column(
         children: [
-          // 🔎 **Champ de recherche stylisé**
+          // Champ de recherche pour filtrer les artistes
           Padding(
             padding: const EdgeInsets.all(10.0),
             child: TextField(
@@ -52,13 +52,14 @@ class _ArtistListPageState extends State<ArtistListPage> {
             ),
           ),
 
-          // 📜 **Liste des artistes filtrée**
+          // Liste des artistes récupérée et filtrée
           Expanded(
             child: BlocBuilder<ArtistBloc, ArtistState>(
               builder: (context, state) {
                 if (state is ArtistLoading) {
                   return const Center(child: CircularProgressIndicator());
                 } else if (state is ArtistLoaded) {
+                  // Filtrage des artistes en fonction de la recherche
                   final filteredArtists = state.artists
                       .where((artist) =>
                           artist.name.toLowerCase().contains(_searchQuery))
@@ -73,6 +74,7 @@ class _ArtistListPageState extends State<ArtistListPage> {
                     );
                   }
 
+                  // Affichage de la liste des artistes sous forme de cartes
                   return ListView.separated(
                     itemCount: filteredArtists.length,
                     separatorBuilder: (context, index) =>
@@ -84,6 +86,7 @@ class _ArtistListPageState extends State<ArtistListPage> {
                     },
                   );
                 } else if (state is ArtistError) {
+                  // Gestion des erreurs en affichant un message
                   return Center(
                     child: Text(
                       state.message,
@@ -91,6 +94,7 @@ class _ArtistListPageState extends State<ArtistListPage> {
                     ),
                   );
                 }
+                // Cas par défaut si aucun artiste n'est trouvé
                 return const Center(
                   child: Text("Aucun artiste trouvé"),
                 );

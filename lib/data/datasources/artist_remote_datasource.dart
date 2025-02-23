@@ -14,17 +14,17 @@ class ArtistRemoteDataSourceImpl implements ArtistRemoteDataSource {
   @override
   Future<List<ArtistModel>> getArtists() async {
     try {
-      print("📡 Envoi de la requête API...");
+      print(" Envoi de la requête API...");
       final response = await http.get(Uri.parse(apiUrl));
 
-      print("🔍 Statut de l'API : ${response.statusCode}");
-      print("🔍 Réponse brute : ${response.body}");
+      print(" Statut de l'API : ${response.statusCode}");
+      print(" Réponse brute : ${response.body}");
 
       if (response.statusCode == 200) {
         final jsonData = json.decode(response.body);
 
         // Ajout de logs pour inspecter les résultats
-        print("🔍 JSON Décodé : $jsonData");
+        print(" JSON Décodé : $jsonData");
 
         if (jsonData["results"] == null) {
           throw Exception("Aucun artiste trouvé.");
@@ -36,7 +36,7 @@ class ArtistRemoteDataSourceImpl implements ArtistRemoteDataSource {
         throw Exception("Erreur serveur : ${response.statusCode}");
       }
     } catch (e) {
-      print("❌ Erreur lors de la récupération des artistes : $e");
+      print(" Erreur lors de la récupération des artistes : $e");
       throw Exception("Erreur de récupération des artistes");
     }
   }

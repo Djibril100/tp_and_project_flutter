@@ -14,16 +14,16 @@ class ArtistsMapPage extends StatelessWidget {
       appBar: AppBar(title: const Text("Carte des Artistes")),
       body: FlutterMap(
         options: MapOptions(
-          center: LatLng(48.1173, -1.6778), // 📍 Centre de Rennes
+          center: LatLng(48.1173, -1.6778), // Centre de Rennes
           zoom: 12.0, // Zoom initial
         ),
         children: [
-          // 🗺️ Fond de carte OpenStreetMap
+          // Fond de carte OpenStreetMap
           TileLayer(
             urlTemplate: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
             subdomains: ['a', 'b', 'c'],
           ),
-          // 📍 Marqueurs des artistes
+          // Marqueurs des artistes
           MarkerLayer(
             markers: artists
                 .where((artist) =>
@@ -52,7 +52,7 @@ class ArtistsMapPage extends StatelessWidget {
     );
   }
 
-  // 🎤 Affiche une boîte de dialogue avec les détails de l’artiste
+  // Affiche une boîte de dialogue avec les détails de l’artiste
   void _showArtistInfo(BuildContext context, Artist artist) {
     showDialog(
       context: context,
